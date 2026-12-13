@@ -1,69 +1,140 @@
-import Image from "next/image";
+import { business, charges, services } from "@/data";
+import { generalEnquiryLink } from "@/lib/whatsapp";
+import CtaButton from "@/components/CtaButton";
+import ServiceCard from "@/components/ServiceCard";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import WhyUs from "@/components/WhyUs";
+import Faq from "@/components/Faq";
+import LeadForm from "@/components/LeadForm";
+import SafePayments from "@/components/SafePayments";
+import HeroArt from "@/components/illustrations/HeroArt";
+import FormArt from "@/components/illustrations/FormArt";
+import FaqArt from "@/components/illustrations/FaqArt";
+import ServicesArt from "@/components/illustrations/ServicesArt";
+import ProcessScene from "@/components/illustrations/ProcessScene";
+import { CurveConnector, DotGrid } from "@/components/illustrations/Backgrounds";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero: one screen on tablets and desktops */}
+      <section className="on-dark relative overflow-hidden bg-navy text-white md:h-[calc(100svh-var(--nav-h))] md:min-h-120">
+        <DotGrid className="pointer-events-none absolute right-0 top-0 h-48 w-72 text-white/10" />
+        {/* <CurveConnector className="pointer-events-none absolute -bottom-px left-0 hidden h-40 w-40 text-white/15 sm:block" /> */}
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 md:h-full md:grid-cols-[1.05fr_1fr] md:gap-8 md:py-4">
+          <div>
+            <h1 className="text-4xl leading-[1.05] sm:text-6xl md:text-[clamp(2.25rem,min(4.4vw,7.6vh),4.5rem)]">
+              Credit card payments, with charges told upfront.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80 md:mt-[2vh] md:text-[clamp(1rem,2.3vh,1.25rem)]">
+              {business.description} Serving {business.area}.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3 md:mt-[3vh]">
+              <CtaButton href={generalEnquiryLink()} external>
+                Chat on WhatsApp
+              </CtaButton>
+              <CtaButton href="#services" variant="outline">
+                See services
+              </CtaButton>
+            </div>
+
+            {charges.showRate && (
+              <p className="mt-6 text-white/80 md:mt-[2.4vh]">
+                Charges from just{" "}
+                <strong className="font-heading text-2xl font-extrabold tabular-nums text-accent">
+                  {charges.rate}
+                </strong>
+                . {charges.rateNote}.
+              </p>
+            )}
+
+            <ul className="mt-6 flex flex-wrap gap-2 md:mt-[2.6vh]" aria-label="Cards accepted">
+              {charges.acceptedCards.map((c) => (
+                <li key={c} className="rounded-full border border-white/25 px-3 py-1 text-xs">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <HeroArt />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Services */}
+      <section
+        id="services"
+        className="on-dark scroll-mt-32 border-t border-white/10 bg-navy text-white"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <div className="flex items-end justify-between gap-8">
+            <div>
+              <h2 className="text-3xl sm:text-4xl">What we do</h2>
+              <p className="mt-2 max-w-xl text-white/70">
+                Pick a service and send your details on WhatsApp.
+              </p>
+            </div>
+            <ServicesArt className="hidden h-36 w-auto shrink-0 lg:block" />
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s) => (
+              <ServiceCard key={s.id} service={s} />
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-soft">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">How it works</h2>
+            <p className="mt-2 max-w-md text-navy/70">
+              Four simple steps, and you see the charges before you pay.
+            </p>
+            <ProcessScene className="mt-8 hidden h-auto w-full max-w-lg lg:block" />
+          </div>
+          <ProcessTimeline />
+        </div>
+      </section>
+
+      {/* Why us + FAQ */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-6xl space-y-16 px-4 py-16">
+          <div>
+            <h2 className="mb-8 text-3xl sm:text-4xl">Why people choose us</h2>
+            <WhyUs />
+          </div>
+
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-8 flex items-center justify-between gap-6">
+              <h2 className="text-3xl sm:text-4xl">Common questions</h2>
+              <FaqArt className="hidden h-28 w-auto shrink-0 sm:block" />
+            </div>
+            <Faq />
+          </div>
+        </div>
+      </section>
+
+      {/* Safe payments */}
+      <SafePayments />
+
+      {/* Enquiry */}
+      <section id="enquire" className="on-dark scroll-mt-32 bg-brand text-white">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Send your enquiry</h2>
+            <p className="mt-3 max-w-md text-lg leading-relaxed text-white/85">
+              Fill in your details and WhatsApp opens with the message ready. We reply with the
+              exact charges before you pay anything.
+            </p>
+            <FormArt className="mt-8 hidden h-auto w-full max-w-sm lg:block" />
+          </div>
+          <LeadForm />
+        </div>
+      </section>
+    </>
   );
 }

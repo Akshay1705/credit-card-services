@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+/* ===== THEME: edit this block to re-theme a client ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #0756c9;
+  /* Electric Blue */
+  --accent: #ffd429;
+  /* Vibrant Yellow */
+  --navy: #0d1b35;
+  /* Deep Navy */
+  --soft: #f4f7fc;
+  /* Soft Background */
+  --surface: #ffffff;
+  /* Pure White */
+  --success: #16a36a;
+  /* Success Green */
+
+  --radius-card: 24px;
+  --radius-panel: 32px;
 }
 
+/* ======================================================== */
+
+/* Exposes the variables above as Tailwind classes:
+   bg-brand, text-navy, bg-accent, rounded-card, font-heading ... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-navy: var(--navy);
+  --color-soft: var(--soft);
+  --color-surface: var(--surface);
+  --color-success: var(--success);
+
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+
+  --font-heading: var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--soft);
+    color: var(--navy);
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Focus ring: blue on light surfaces, yellow on dark ones */
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-12deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+.animate-stamp {
+  transform: rotate(-4deg);
+  animation: stamp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
+}
+
+/* Navbar height, used by the one-screen hero and the 404 page.
+   Mobile has two navbar rows, so it is taller. */
+:root {
+  --nav-h: 113px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 68px;
+  }
+}
+
+/* The 404 page marks itself so the footer hides and the page fits one screen */
+body:has([data-hide-footer]) footer {
+  display: none;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgb(13 27 53 / 0.08);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: shimmer 1.4s infinite;
 }
