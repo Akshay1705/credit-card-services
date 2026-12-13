@@ -6,11 +6,13 @@ export type Service = {
   title: string;
   desc: string;
   steps: string[];
+  hidden?: boolean; // true hides the service everywhere on the site
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     id: "card-to-bank",
+    hidden: true,
     icon: "transfer",
     title: "Credit card to bank transfer",
     desc: "Send money to any bank account from your credit card, usually the same day.",
@@ -22,6 +24,7 @@ export const services: Service[] = [
   },
   {
     id: "card-to-cash",
+    hidden: true,
     icon: "cash",
     title: "Credit card to cash",
     desc: "Need cash quickly? Ask us how it works and what it costs.",
@@ -37,7 +40,7 @@ export const services: Service[] = [
     title: "Credit card bill payment",
     desc: "Pay your credit card bill of any bank without visiting a branch.",
     steps: [
-      "Share the card number and bill amount",
+      "Share the bank name, the last 4 digits of the card and the bill amount",
       "Confirm the charges",
       "Payment done and receipt shared",
     ],
@@ -65,3 +68,5 @@ export const services: Service[] = [
     ],
   },
 ];
+
+export const services: Service[] = allServices.filter((s) => !s.hidden);

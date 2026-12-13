@@ -12,12 +12,12 @@ export default function NotFound() {
   return (
     <section
       data-hide-footer
-      className="on-dark relative h-[calc(100svh_-_var(--nav-h))] overflow-y-auto overflow-x-hidden bg-navy text-white"
+      className="on-dark relative h-[calc(100svh-var(--nav-h))] overflow-y-auto overflow-x-hidden bg-navy text-white"
     >
       <div className="mx-auto grid h-full max-w-6xl items-center gap-4 px-4 pb-20 sm:pb-6 md:grid-cols-2 md:gap-10">
         <div className="text-center md:text-left">
           <p
-            className="font-heading font-extrabold leading-none tabular-nums text-accent [font-size:clamp(4rem,16vh,9rem)]"
+            className="font-heading font-extrabold leading-none tabular-nums text-accent text-[clamp(4rem,16vh,9rem)]"
             aria-hidden="true"
           >
             404
@@ -47,7 +47,7 @@ export default function NotFound() {
           </p>
         </div>
 
-        <NotFoundArt className="mx-auto h-auto max-h-[30svh] w-full max-w-[34rem] md:max-h-[70svh]" />
+        <NotFoundArt className="mx-auto h-auto max-h-[30svh] w-full max-w-136 md:max-h-[70svh]" />
       </div>
     </section>
   );

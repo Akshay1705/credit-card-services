@@ -18,7 +18,7 @@ export const business: Business = {
   name: "Akshay Enterprises",
   tagline: "Credit card payment services in Vadodara",
   description:
-    "Credit card bill payment and bank transfer services with clear charges and a receipt for every transaction.",
+    "Credit card bill payment with charges told first and a receipt for every payment.",
   city: "Vadodara",
   area: "Tarsali, Vadodara",
   region: "Gujarat",

@@ -12,7 +12,7 @@ import FormArt from "@/components/illustrations/FormArt";
 import FaqArt from "@/components/illustrations/FaqArt";
 import ServicesArt from "@/components/illustrations/ServicesArt";
 import ProcessScene from "@/components/illustrations/ProcessScene";
-import { CurveConnector, DotGrid } from "@/components/illustrations/Backgrounds";
+import { DotGrid } from "@/components/illustrations/Backgrounds";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 md:h-full md:grid-cols-[1.05fr_1fr] md:gap-8 md:py-4">
           <div>
             <h1 className="text-4xl leading-[1.05] sm:text-6xl md:text-[clamp(2.25rem,min(4.4vw,7.6vh),4.5rem)]">
-              Credit card payments, with charges told upfront.
+              Pay your credit card bill on time, without the queue.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80 md:mt-[2vh] md:text-[clamp(1rem,2.3vh,1.25rem)]">
               {business.description} Serving {business.area}.

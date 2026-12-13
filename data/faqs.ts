@@ -5,8 +5,8 @@ export const faqs: Faq[] = [
     q: "How much will I be charged?",
     a: "Charges depend on the service, card type and amount. Message us on WhatsApp and we will tell you the exact amount before you pay.",
   },
-  {
-    q: "How long does a transfer take?",
+    {
+    q: "How long does it take?",
     a: "Most payments are completed the same day. We tell you the timeline before you start.",
   },
   {
